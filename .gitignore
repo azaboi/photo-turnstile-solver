@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+captcha_env/
+venv/
+.venv/
+logs/
+tokens.json
+tunnel_log.txt
+result.txt
+.env
+*.env
+.DS_Store
+Thumbs.db
