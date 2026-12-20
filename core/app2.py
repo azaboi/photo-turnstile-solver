@@ -48,7 +48,7 @@ logger = setup_azaboi_logger()
 # Azaboi Authentication Configuration - Real-time tokens from tokens.json
 TOKENS_FILE = "tokens.json"
 DEFAULT_TOKENS = [
-    "2FQhLKaljDdRIF6XE7vCzgFoTboazW6ZuplRh_Wh7is"
+    os.environ.get("AUTH_TOKEN", "YOUR_AUTH_TOKEN")
 ]
 
 def load_auth_tokens() -> list:

@@ -1,12 +1,13 @@
 @echo off
 setlocal enabledelayedexpansion
+cd /d "%~dp0core"
 set "BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN"
 set "CHAT_ID=YOUR_TELEGRAM_CHAT_ID"
 cls
 echo Dastur ishga tushirilmoqda...
 for /f "tokens=2 delims=:" %%A in ('ipconfig ^| findstr /c:"IPv4 Address"') do set LOCAL_IP=%%A
 set LOCAL_IP=%LOCAL_IP: =%
-start "Python App" cmd /k "cd /d "%~dp0" && call captcha_env\Scripts\activate && py app2.py"
+start "Python App" cmd /k "cd /d "%~dp0core" && call captcha_env\Scripts\activate && py app2.py"
 type nul > tunnel_log.txt
 echo Tunnel yaratilmoqda... Iltimos kuting...
 start /MIN "Cloudflare Tunnel" cmd /c ""C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://%LOCAL_IP%:9988 > tunnel_log.txt 2>&1"

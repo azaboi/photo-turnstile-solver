@@ -4,9 +4,15 @@ captcha_env/
 venv/
 .venv/
 logs/
+sessions/
+*.session
+*.session-journal
 tokens.json
 tunnel_log.txt
 result.txt
+phone.csv
+xevilkey.csv
+success.csv
 .env
 *.env
 .DS_Store
